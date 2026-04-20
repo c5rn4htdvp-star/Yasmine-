@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لكِ وحدك</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–rose: #e8a0b0;
+–blush: #f5d0da;
+–petal: #fce8ee;
+–cream: #fff7f9;
+–deep: #b05570;
+–text: #6b3347;
+–soft: #d4849a;
+}
+
+body {
+background: var(–cream);
+font-family: ‘Tajawal’, sans-serif;
+color: var(–text);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* ===== PETALS ===== */
+.petals-bg {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 0;
+overflow: hidden;
+}
+.petal {
+position: absolute;
+top: -60px;
+font-size: 1.4rem;
+opacity: 0;
+animation: fall linear infinite;
+}
+@keyframes fall {
+0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+5%   { opacity: 0.7; }
+95%  { opacity: 0.4; }
+100% { transform: translateY(110vh) rotate(720deg) translateX(40px); opacity: 0; }
+}
+
+/* ===== SCREENS ===== */
+.screen {
+display: none;
+min-height: 100vh;
+position: relative;
+z-index: 1;
+}
+.screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* ===== SCREEN 1: ASK ===== */
+#screen-ask {
+background: radial-gradient(ellipse at 60% 40%, #fce8ee 0%, #fff0f4 60%, #fff7f9 100%);
+padding: 2rem;
+text-align: center;
+}
+
+.lock-icon {
+font-size: 3.5rem;
+margin-bottom: 1rem;
+animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50%       { transform: scale(1.08); }
+}
+
+#screen-ask h1 {
+font-family: ‘Amiri’, serif;
+font-size: clamp(1.6rem, 5vw, 2.4rem);
+color: var(–deep);
+margin-bottom: 0.5rem;
+line-height: 1.5;
+}
+#screen-ask p {
+font-size: 1rem;
+color: var(–soft);
+margin-bottom: 2.5rem;
+font-weight: 300;
+}
+
+.input-wrap {
+position: relative;
+width: min(340px, 90vw);
+margin: 0 auto 1.2rem;
+}
+.input-wrap input {
+width: 100%;
+padding: 1rem 1.4rem;
+border: 2px solid var(–blush);
+border-radius: 50px;
+background: white;
+font-family: ‘Tajawal’, sans-serif;
+font-size: 1.15rem;
+color: var(–text);
+outline: none;
+text-align: center;
+transition: border-color 0.3s, box-shadow 0.3s;
+letter-spacing: 0.05em;
+}
+.input-wrap input:focus {
+border-color: var(–rose);
+box-shadow: 0 0 0 4px rgba(232,160,176,0.18);
+}
+.input-wrap input.error {
+border-color: #e06070;
+animation: shake 0.4s ease;
+}
+@keyframes shake {
+0%,100% { transform: translateX(0); }
+20%      { transform: translateX(-8px); }
+40%      { transform: translateX(8px); }
+60%      { transform: translateX(-5px); }
+80%      { transform: translateX(5px); }
+}
+
+.btn-enter {
+display: block;
+width: min(340px, 90vw);
+margin: 0 auto;
+padding: 1rem;
+background: linear-gradient(135deg, var(–rose), var(–deep));
+color: white;
+border: none;
+border-radius: 50px;
+font-family: ‘Tajawal’, sans-serif;
+font-size: 1.1rem;
+font-weight: 500;
+cursor: pointer;
+transition: transform 0.2s, box-shadow 0.2s;
+letter-spacing: 0.04em;
+}
+.btn-enter:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(176,85,112,0.3); }
+.btn-enter:active { transform: translateY(0); }
+
+.error-msg {
+margin-top: 1rem;
+color: #c0405a;
+font-size: 0.95rem;
+min-height: 1.4em;
+transition: opacity 0.3s;
+}
+
+/* ===== SCREEN 2: REVEAL ===== */
+#screen-love {
+background: linear-gradient(160deg, #fff0f4 0%, #fce8ee 50%, #ffd6e4 100%);
+padding: 3rem 1.5rem;
+text-align: center;
+gap: 0;
+}
+
+.heart-burst {
+font-size: 4rem;
+animation: heartbeat 1.5s ease-in-out infinite;
+display: block;
+margin-bottom: 1.2rem;
+}
+@keyframes heartbeat {
+0%,100% { transform: scale(1); }
+14%     { transform: scale(1.2); }
+28%     { transform: scale(1); }
+42%     { transform: scale(1.15); }
+56%     { transform: scale(1); }
+}
+
+.reveal-name {
+font-family: ‘Amiri’, serif;
+font-size: clamp(2.2rem, 8vw, 3.8rem);
+color: var(–deep);
+font-style: italic;
+margin-bottom: 0.3rem;
+opacity: 0;
+transform: translateY(20px);
+animation: rise 0.9s 0.3s forwards ease-out;
+}
+.reveal-subtitle {
+font-size: 1rem;
+color: var(–soft);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+margin-bottom: 2.5rem;
+opacity: 0;
+animation: rise 0.9s 0.6s forwards ease-out;
+}
+@keyframes rise {
+to { opacity: 1; transform: translateY(0); }
+}
+
+.love-card {
+background: white;
+border-radius: 24px;
+padding: 2rem 2rem;
+max-width: 480px;
+width: 100%;
+box-shadow: 0 8px 40px rgba(176,85,112,0.12);
+margin-bottom: 2rem;
+opacity: 0;
+animation: rise 1s 0.9s forwards ease-out;
+position: relative;
+overflow: hidden;
+}
+.love-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 4px;
+background: linear-gradient(90deg, var(–blush), var(–deep), var(–blush));
+}
+
+.love-card p {
+font-size: clamp(1.05rem, 3vw, 1.2rem);
+line-height: 1.9;
+color: var(–text);
+font-weight: 300;
+}
+.love-card p strong {
+font-weight: 500;
+color: var(–deep);
+}
+
+.divider {
+display: flex;
+align-items: center;
+gap: 0.8rem;
+margin: 1.5rem 0;
+opacity: 0.5;
+}
+.divider span { font-size: 1rem; }
+.divider hr { flex: 1; border: none; border-top: 1px solid var(–blush); }
+
+.signature {
+font-family: ‘Amiri’, serif;
+font-style: italic;
+font-size: 1.3rem;
+color: var(–deep);
+margin-top: 1rem;
+opacity: 0.9;
+}
+
+.roses-row {
+display: flex;
+gap: 0.6rem;
+justify-content: center;
+font-size: 1.6rem;
+opacity: 0;
+animation: rise 1s 1.3s forwards ease-out;
+margin-bottom: 1.5rem;
+}
+
+.forever-badge {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+background: linear-gradient(135deg, var(–rose), var(–deep));
+color: white;
+padding: 0.7rem 1.8rem;
+border-radius: 50px;
+font-size: 1rem;
+font-weight: 500;
+letter-spacing: 0.06em;
+opacity: 0;
+animation: rise 1s 1.6s forwards ease-out;
+box-shadow: 0 6px 20px rgba(176,85,112,0.3);
+}
+
+/* decorative circles */
+.deco-circle {
+position: fixed;
+border-radius: 50%;
+pointer-events: none;
+z-index: 0;
+}
+.deco-1 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(232,160,176,0.18), transparent); top: -100px; left: -100px; }
+.deco-2 { width: 250px; height: 250px; background: radial-gradient(circle, rgba(245,208,218,0.2), transparent); bottom: -80px; right: -80px; }
+</style>
+
+</head>
+<body>
+
+<!-- Floating petals -->
+
+<div class="petals-bg" id="petals"></div>
+<div class="deco-circle deco-1"></div>
+<div class="deco-circle deco-2"></div>
+
+<!-- SCREEN 1: Verification -->
+
+<div class="screen active" id="screen-ask">
+  <div class="lock-icon">🌸</div>
+  <h1>هذه الصفحة لشخص مميز جداً</h1>
+  <p>أكيدي إنك أنتِ هي، قبل ما تكملي</p>
+  <div class="input-wrap">
+    <input type="text" id="name-input" placeholder="اكتبي اسمك هنا..." autocomplete="off" />
+  </div>
+  <button class="btn-enter" onclick="checkName()">تأكيدي ✨</button>
+  <div class="error-msg" id="error-msg"></div>
+</div>
+
+<!-- SCREEN 2: Love message -->
+
+<div class="screen" id="screen-love">
+  <span class="heart-burst">💗</span>
+  <div class="reveal-name">ياسمين</div>
+  <div class="reveal-subtitle">أجمل اسم في الدنيا</div>
+
+  <div class="love-card">
+    <p>
+      كثير بحس إني مقصّر بحق أحسن إنسانة جنبي وبحياتي.<br><br>
+      كل شي رح أعمله، بكون بـ<strong>بحر من وجودك</strong> جنبي وبحياتي.<br><br>
+      الحياة دايماً بتكون ضدي،<br>
+      أنتِ بتكوني معي.<br><br>
+      ما رح أحكيلك عن قديه بحبك،<br>
+      بس رح أقلك إنك <strong>تؤام روحي</strong>،<br>
+      وإنك <strong>أعظم انتصاراتي بالحياة كلها.</strong> 🌸
+    </p>
+    <div class="divider"><hr /><span>🌹</span><hr /></div>
+    <div class="signature">دايماً إلك ❤️</div>
+  </div>
+
+  <div class="roses-row">🌸 🌷 🌹 🌷 🌸</div>
+
+  <div class="forever-badge">💕 إلى الأبد</div>
+</div>
+
+<script>
+  // Generate petals
+  const petalContainer = document.getElementById('petals');
+  const emojis = ['🌸','🌷','🌹','✨','💗','🌺'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (7 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.fontSize = (0.9 + Math.random() * 1) + 'rem';
+    petalContainer.appendChild(p);
+  }
+
+  // Enter on keypress
+  document.getElementById('name-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkName();
+    document.getElementById('error-msg').textContent = '';
+    document.getElementById('name-input').classList.remove('error');
+  });
+
+  function normalize(str) {
+    return str.trim()
+      .replace(/[\u064b-\u065f]/g, '') // remove diacritics
+      .replace(/[أإآا]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .toLowerCase();
+  }
+
+  function checkName() {
+    const val = document.getElementById('name-input').value;
+    const normalized = normalize(val);
+    const target = normalize('ياسمين');
+
+    if (normalized === target) {
+      // Transition
+      document.getElementById('screen-ask').style.transition = 'opacity 0.6s';
+      document.getElementById('screen-ask').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('screen-ask').classList.remove('active');
+        const love = document.getElementById('screen-love');
+        love.style.opacity = '0';
+        love.classList.add('active');
+        love.style.transition = 'opacity 0.8s';
+        setTimeout(() => love.style.opacity = '1', 50);
+      }, 600);
+    } else {
+      const input = document.getElementById('name-input');
+      const msg   = document.getElementById('error-msg');
+      input.classList.add('error');
+      msg.textContent = val.trim() ? 'هذه الصفحة مش إلك 🌸' : 'كتبي اسمك أولاً...';
+      setTimeout(() => input.classList.remove('error'), 500);
+    }
+  }
+</script>
+
+</body>
+</html>
